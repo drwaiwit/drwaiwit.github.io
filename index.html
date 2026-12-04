@@ -1,4 +1,4 @@
-<!--   419  with Bot v11.2 (with Smart Sheet-Driven Chatbot) แก้ไขปุ่มย่อ
+<!--   483  with Bot v12 (Sheet-Controlled show_books ON/OFF + CV Left Accent Bar + TH/EN Translate with notranslate)
 https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAafbwqI1ZV-PJEPdWLhWTdTaxPeojAhg/exec
 -->
 
@@ -16,6 +16,8 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
       background: radial-gradient(circle at 80% 15%, #ffffff 0%, #e6e7eb 55%, #d5d7de 100%);
       color: #18181b;
+      top: 0px !important;
+      position: static !important;
     }
     .bento-card {
       background: rgba(255, 255, 255, 0.72);
@@ -38,6 +40,26 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
     .app-ready-transition { transition: opacity 0.35s ease-in-out; }
     .cv-hidden-item { display: none !important; }
 
+    /* ซ่อนแถบเครื่องมือและ Tooltip ของ Google Translate เพื่อคุมดีไซน์เว็บ */
+    #google_translate_element,
+    .goog-te-banner-frame,
+    .goog-te-banner-frame.skiptranslate,
+    iframe.skiptranslate,
+    iframe.VIpgJd-ZVi9od-ORHb-OEVmcd,
+    .VIpgJd-ZVi9od-ORHb-OEVmcd,
+    .VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+    #goog-gt-tt,
+    .goog-tooltip,
+    .goog-tooltip:hover {
+      display: none !important;
+      visibility: hidden !important;
+      height: 0 !important;
+    }
+    .goog-text-highlight {
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+
     /* Chatbot Scrollbar */
     #wwc-chat-messages::-webkit-scrollbar { width: 5px; }
     #wwc-chat-messages::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 999px; }
@@ -53,39 +75,50 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       50% { transform: translateY(-6px); }
     }
     .mascot-float { animation: mascotFloat 2.8s ease-in-out infinite; }
-
-
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-zinc-900 selection:text-white">
 
+  <!-- Container ลับสำหรับ Google Translate Engine -->
+  <div id="google_translate_element" aria-hidden="true"></div>
+
   <div id="app-wrapper" class="opacity-0 app-ready-transition min-h-screen flex flex-col justify-between">
 
     <!-- ================= NAVBAR ================= -->
-    <header class="max-w-6xl w-full mx-auto px-6 pt-8 pb-4 flex items-center justify-between relative z-30">
-      <button onclick="switchPage('home')" class="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none">
+    <header class="max-w-6xl w-full mx-auto px-6 pt-8 pb-4 flex items-center justify-between gap-3 relative z-30">
+      <button onclick="switchPage('home')" class="notranslate flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none">
         <span id="g-logo-mark" class="text-2xl font-extrabold italic tracking-tighter text-zinc-900 group-hover:opacity-75 transition">WW/C</span>
         <span id="g-logo-name" class="text-lg font-bold tracking-tight text-zinc-800">waiwit.chan</span>
       </button>
 
-      <nav class="hidden md:flex items-center space-x-7 text-[11px] font-bold tracking-widest uppercase text-zinc-500">
+      <nav class="notranslate hidden md:flex items-center space-x-7 text-[11px] font-bold tracking-widest uppercase text-zinc-500">
         <button onclick="switchPage('home')" id="nav-home" class="nav-link text-zinc-900 border-b-2 border-zinc-900 pb-1 uppercase">HUB HOME</button>
         <button onclick="switchPage('schedule')" id="nav-schedule" class="nav-link hover:text-zinc-900 transition uppercase">SCHEDULE</button>
-        <button onclick="switchPage('books')" id="nav-books" class="nav-link hover:text-zinc-900 transition uppercase">BOOKS (MEB)</button>
+        <!-- เปิด-ปิดอัตโนมัติจาก Key: show_books (ON / OFF) ในแท็บ 1_Global_Settings -->
+        <button onclick="switchPage('books')" id="nav-books" class="hidden nav-link hover:text-zinc-900 transition uppercase">BOOKS (MEB)</button>
         <button onclick="switchPage('about')" id="nav-about" class="nav-link hover:text-zinc-900 transition uppercase">ABOUT & CV</button>
         <button onclick="switchPage('contact')" id="nav-contact" class="nav-link hover:text-zinc-900 transition uppercase">CONTACT</button>
       </nav>
 
-      <button onclick="switchPage('contact')" class="px-4 py-2 rounded-full border border-zinc-400/80 bg-white/60 hover:bg-zinc-900 hover:text-white text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition">
-        <i data-lucide="globe" class="w-3.5 h-3.5"></i> <span id="g-nav-cta">CONTACT ME</span>
-      </button>
+      <div class="notranslate flex items-center gap-2">
+        <!-- ปุ่มสลับภาษา TH | EN -->
+        <div class="inline-flex items-center p-0.5 rounded-full bg-white/75 border border-zinc-300/90 shadow-sm text-[10px] font-extrabold tracking-wider">
+          <button type="button" id="lang-btn-th" onclick="setSiteLanguage('th')" class="px-2.5 py-1.5 rounded-full bg-zinc-900 text-white transition cursor-pointer">TH</button>
+          <button type="button" id="lang-btn-en" onclick="setSiteLanguage('en')" class="px-2.5 py-1.5 rounded-full text-zinc-600 hover:text-zinc-900 transition cursor-pointer">EN</button>
+        </div>
+
+        <button onclick="switchPage('contact')" class="hidden sm:flex px-4 py-2 rounded-full border border-zinc-400/80 bg-white/60 hover:bg-zinc-900 hover:text-white text-[11px] font-bold uppercase tracking-wider items-center gap-1.5 transition">
+          <i data-lucide="globe" class="w-3.5 h-3.5"></i> <span id="g-nav-cta">CONTACT ME</span>
+        </button>
+      </div>
     </header>
 
     <!-- เมนูสำหรับมือถือ -->
-    <div class="flex md:hidden justify-center gap-2 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-zinc-600 flex-wrap">
+    <div class="notranslate flex md:hidden justify-center gap-2 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-zinc-600 flex-wrap">
       <button onclick="switchPage('home')" id="nav-m-home" class="nav-link-m px-3 py-1 rounded-full bg-zinc-900 text-white" data-target="home">HUB</button>
       <button onclick="switchPage('schedule')" id="nav-m-schedule" class="nav-link-m px-3 py-1 rounded-full bg-white/70" data-target="schedule">SCHEDULE</button>
-      <button onclick="switchPage('books')" id="nav-m-books" class="nav-link-m px-3 py-1 rounded-full bg-white/70" data-target="books">BOOKS</button>
+      <!-- เปิด-ปิดอัตโนมัติจาก Key: show_books (ON / OFF) ในแท็บ 1_Global_Settings -->
+      <button onclick="switchPage('books')" id="nav-m-books" class="hidden nav-link-m px-3 py-1 rounded-full bg-white/70" data-target="books">BOOKS</button>
       <button onclick="switchPage('about')" id="nav-m-about" class="nav-link-m px-3 py-1 rounded-full bg-white/70" data-target="about">ABOUT & CV</button>
       <button onclick="switchPage('contact')" id="nav-m-contact" class="nav-link-m px-3 py-1 rounded-full bg-white/70" data-target="contact">CONTACT</button>
     </div>
@@ -98,13 +131,13 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       <section class="bento-card rounded-[32px] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="space-y-2 max-w-2xl">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 text-white text-[10px] font-extrabold uppercase tracking-widest">
+            <span class="notranslate inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 text-white text-[10px] font-extrabold uppercase tracking-widest">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               <span id="h-bento-badge">DIGITAL RESOURCE & KM HUB</span>
             </span>
             <span id="live-thai-date-home" class="px-3 py-1 rounded-full bg-white/80 text-zinc-700 text-[11px] font-bold border border-white"></span>
           </div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 leading-tight">
+          <h1 class="notranslate text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 leading-tight">
             <span id="h-title-1">Academic</span>
             <span id="h-title-2">Innovation Path</span>
             <span id="h-title-3" class="text-zinc-500">With waiwit</span>
@@ -113,7 +146,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
         </div>
 
         <div class="flex flex-wrap items-center gap-3 shrink-0">
-          <div class="bg-white/85 border border-white rounded-2xl px-4 py-2.5 flex items-center gap-3 shadow-sm">
+          <div class="notranslate bg-white/85 border border-white rounded-2xl px-4 py-2.5 flex items-center gap-3 shadow-sm">
             <div class="w-8 h-8 rounded-xl bg-zinc-900 text-white flex items-center justify-center">
               <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
             </div>
@@ -155,7 +188,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       <section class="space-y-5">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">INTERACTIVE SYSTEMS & TOOLS</span>
+            <span class="notranslate text-[10px] font-extrabold uppercase tracking-widest text-zinc-500">INTERACTIVE SYSTEMS & TOOLS</span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 tracking-tight">ระบบสารสนเทศและเครื่องมือประกอบการสอน</h2>
           </div>
 
@@ -178,7 +211,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div class="space-y-2">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-zinc-900 text-white text-[10px] font-extrabold uppercase tracking-widest">
+            <span class="notranslate inline-block px-3.5 py-1 rounded-full bg-zinc-900 text-white text-[10px] font-extrabold uppercase tracking-widest">
               COURSE SCHEDULE & WEEKLY PLAN
             </span>
             <span id="live-thai-date-sched" class="px-3.5 py-1 rounded-full bg-white text-zinc-800 text-xs font-extrabold border border-zinc-200 shadow-sm"></span>
@@ -188,7 +221,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
           </h1>
         </div>
         <p class="text-xs sm:text-sm text-zinc-600 max-w-sm leading-relaxed">
-          คลิกที่รายวิชาเพื่อดู <strong>คำอธิบายรายวิชา</strong>, ลิงก์เข้า <strong>Google Classroom</strong>, <strong>แบบประเมิน VAK</strong>, <strong>แผนการสอน (Syllabus)</strong> และ <strong>ตารางเรียน 15 สัปดาห์</strong>
+          คลิกที่รายวิชาเพื่อดู <strong>คำอธิบายรายวิชา</strong>, ลิงก์เข้า <strong class="notranslate">Google Classroom</strong>, <strong>แบบประเมิน VAK</strong>, <strong>แผนการสอน (Syllabus)</strong> และ <strong>ตารางเรียน 15 สัปดาห์</strong>
         </p>
       </div>
 
@@ -201,7 +234,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
     <main id="page-books" class="page-section hidden max-w-6xl w-full mx-auto px-6 py-10 space-y-10 flex-1">
       <div class="grid md:grid-cols-12 gap-6 items-end">
         <div class="md:col-span-7">
-          <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 leading-tight">
+          <h1 class="notranslate text-4xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 leading-tight">
             <span id="b-title-1">Find Your Next</span><br>
             <span id="b-title-2">Read</span> <span id="b-title-3" class="text-zinc-500">on MEB</span>
           </h1>
@@ -210,7 +243,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
           <p id="b-desc" class="text-xs text-zinc-600 leading-relaxed md:text-right">
             รวบรวมผลงานตำราวิชาการด้าน UX/UI & AI และผลงานอีบุ๊กสร้างสรรค์บนแพลตฟอร์ม MEB E-Books
           </p>
-          <a id="meb-store-btn" href="https://www.mebmarket.com" target="_blank" class="px-5 py-2 rounded-full bg-zinc-900 text-white text-[11px] font-bold uppercase tracking-wider">
+          <a id="meb-store-btn" href="https://www.mebmarket.com" target="_blank" class="notranslate px-5 py-2 rounded-full bg-zinc-900 text-white text-[11px] font-bold uppercase tracking-wider">
             VISIT MEB STORE ↗
           </a>
         </div>
@@ -235,16 +268,16 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
           </div>
 
           <div class="space-y-1">
-            <span class="inline-block px-3 py-1 rounded-full bg-zinc-900 text-white text-[9px] font-extrabold uppercase tracking-widest mb-1">
+            <span class="notranslate inline-block px-3 py-1 rounded-full bg-zinc-900 text-white text-[9px] font-extrabold uppercase tracking-widest mb-1">
               ACADEMIC PROFILE
             </span>
-            <h2 class="text-xl font-extrabold text-zinc-900 leading-snug">ผศ.ดร.ไววิทย์ จันทร์วิเมลือง</h2>
-            <p id="about-name-heading" class="text-xs font-semibold text-zinc-500">Asst. Prof. Dr. Waiwit Chanwimalueng</p>
+            <h2 class="notranslate text-xl font-extrabold text-zinc-900 leading-snug">ผศ.ดร.ไววิทย์ จันทร์วิเมลือง</h2>
+            <p id="about-name-heading" class="notranslate text-xs font-semibold text-zinc-500">Asst. Prof. Dr. Waiwit Chanwimalueng</p>
           </div>
 
           <p id="about-bio" class="text-xs text-zinc-600 leading-relaxed"></p>
 
-          <div class="space-y-2 pt-1">
+          <div class="notranslate space-y-2 pt-1">
             <p class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">Areas of Expertise</p>
             <div class="flex flex-wrap gap-1.5">
               <span class="px-3 py-1 rounded-full bg-white/90 border border-zinc-200/80 text-[11px] font-bold text-zinc-700">UX/UI Design</span>
@@ -255,9 +288,9 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
             </div>
           </div>
 
-          <div id="cv-external-links" class="pt-3 border-t border-zinc-200/80 flex flex-wrap gap-2"></div>
+          <div id="cv-external-links" class="notranslate pt-3 border-t border-zinc-200/80 flex flex-wrap gap-2"></div>
 
-          <a id="cv-download-btn" href="#" target="_blank" class="hidden w-full py-3 rounded-full bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-extrabold uppercase tracking-wider text-center shadow-sm transition flex items-center justify-center gap-2">
+          <a id="cv-download-btn" href="#" target="_blank" class="notranslate hidden w-full py-3 rounded-full bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-extrabold uppercase tracking-wider text-center shadow-sm transition flex items-center justify-center gap-2">
             <i data-lucide="file-down" class="w-4 h-4"></i> Download Executive Bio (PDF)
           </a>
         </aside>
@@ -265,40 +298,40 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
         <!-- คอลัมน์ขวา: รายละเอียดทางวิชาการ 5 หมวด -->
         <div class="lg:col-span-8 space-y-6">
           <section class="bento-card rounded-[30px] p-6 sm:p-7">
-            <div class="flex items-baseline justify-between border-b border-zinc-200/80 pb-3.5 mb-4">
-              <h3 class="text-base sm:text-lg font-extrabold text-zinc-900">Academic Roles & Appointments</h3>
+            <div class="flex items-baseline justify-between gap-2 border-b border-zinc-200/80 pb-3.5 mb-4">
+              <h3 class="notranslate text-base sm:text-lg font-extrabold text-zinc-900">Academic Roles & Appointments</h3>
               <span class="text-xs font-semibold text-zinc-400">ตำแหน่งและคณะกรรมการ</span>
             </div>
             <ul id="list-role-admin" class="divide-y divide-zinc-200/60"></ul>
           </section>
 
           <section class="bento-card rounded-[30px] p-6 sm:p-7">
-            <div class="flex items-baseline justify-between border-b border-zinc-200/80 pb-3.5 mb-4">
-              <h3 class="text-base sm:text-lg font-extrabold text-zinc-900">Peer Reviewer & Invited Speaker</h3>
+            <div class="flex items-baseline justify-between gap-2 border-b border-zinc-200/80 pb-3.5 mb-4">
+              <h3 class="notranslate text-base sm:text-lg font-extrabold text-zinc-900">Peer Reviewer & Invited Speaker</h3>
               <span class="text-xs font-semibold text-zinc-400">ผู้ทรงคุณวุฒิและวิทยากร</span>
             </div>
             <ul id="list-role-reviewer" class="divide-y divide-zinc-200/60"></ul>
           </section>
 
           <section class="bento-card rounded-[30px] p-6 sm:p-7">
-            <div class="flex items-baseline justify-between border-b border-zinc-200/80 pb-3.5 mb-4">
-              <h3 class="text-base sm:text-lg font-extrabold text-zinc-900">Selected Books & Publications</h3>
+            <div class="flex items-baseline justify-between gap-2 border-b border-zinc-200/80 pb-3.5 mb-4">
+              <h3 class="notranslate text-base sm:text-lg font-extrabold text-zinc-900">Selected Books & Publications</h3>
               <span class="text-xs font-semibold text-zinc-400">ตำราและผลงานวิจัย</span>
             </div>
             <div id="grid-publications" class="grid sm:grid-cols-2 gap-4"></div>
           </section>
 
           <section class="bento-card rounded-[30px] p-6 sm:p-7">
-            <div class="flex items-baseline justify-between border-b border-zinc-200/80 pb-3.5 mb-4">
-              <h3 class="text-base sm:text-lg font-extrabold text-zinc-900">Education</h3>
+            <div class="flex items-baseline justify-between gap-2 border-b border-zinc-200/80 pb-3.5 mb-4">
+              <h3 class="notranslate text-base sm:text-lg font-extrabold text-zinc-900">Education</h3>
               <span class="text-xs font-semibold text-zinc-400">ประวัติการศึกษา</span>
             </div>
             <ul id="list-edu" class="divide-y divide-zinc-200/60"></ul>
           </section>
 
           <section class="bento-card rounded-[30px] p-6 sm:p-7">
-            <div class="flex items-baseline justify-between border-b border-zinc-200/80 pb-3.5 mb-4">
-              <h3 class="text-base sm:text-lg font-extrabold text-zinc-900">Honors & Certifications</h3>
+            <div class="flex items-baseline justify-between gap-2 border-b border-zinc-200/80 pb-3.5 mb-4">
+              <h3 class="notranslate text-base sm:text-lg font-extrabold text-zinc-900">Honors & Certifications</h3>
               <span class="text-xs font-semibold text-zinc-400">ประกาศนียบัตรและรางวัล</span>
             </div>
             <ul id="list-cert" class="divide-y divide-zinc-200/60"></ul>
@@ -313,10 +346,10 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
     <main id="page-contact" class="page-section hidden max-w-4xl w-full mx-auto px-6 py-12 flex-1 flex items-center">
       <div class="bento-card rounded-[36px] p-8 sm:p-12 w-full grid md:grid-cols-12 gap-8 items-center">
         <div class="md:col-span-7 space-y-5">
-          <span id="c-badge" class="inline-block px-4 py-1 rounded-full bg-zinc-200 text-[10px] font-extrabold uppercase tracking-widest text-zinc-700">
+          <span id="c-badge" class="notranslate inline-block px-4 py-1 rounded-full bg-zinc-200 text-[10px] font-extrabold uppercase tracking-widest text-zinc-700">
             ACADEMIC COLLABORATION
           </span>
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 leading-tight">
+          <h1 class="notranslate text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 leading-tight">
             <span id="c-title-1">Let's Connect</span><br><span id="c-title-2" class="text-zinc-500">& Collaborate</span>
           </h1>
           <p id="c-desc" class="text-xs sm:text-sm text-zinc-600 leading-relaxed"></p>
@@ -325,21 +358,21 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
             <div class="flex items-center gap-3">
               <span class="w-9 h-9 rounded-full bg-zinc-900 text-white flex items-center justify-center shrink-0"><i data-lucide="mail" class="w-4 h-4"></i></span>
               <div>
-                <p class="text-[10px] font-bold text-zinc-400 uppercase">Email</p>
-                <p id="c-email" class="font-extrabold text-zinc-900">waiwit.c@rsu.ac.th</p>
+                <p class="notranslate text-[10px] font-bold text-zinc-400 uppercase">Email</p>
+                <p id="c-email" class="notranslate font-extrabold text-zinc-900">waiwit.c@rsu.ac.th</p>
               </div>
             </div>
             <div class="flex items-center gap-3">
               <span class="w-9 h-9 rounded-full bg-zinc-900 text-white flex items-center justify-center shrink-0"><i data-lucide="building-2" class="w-4 h-4"></i></span>
               <div>
-                <p class="text-[10px] font-bold text-zinc-400 uppercase">Affiliation</p>
+                <p class="notranslate text-[10px] font-bold text-zinc-400 uppercase">Affiliation</p>
                 <p id="c-affiliation" class="font-extrabold text-zinc-900">Rangsit University</p>
               </div>
             </div>
             <div class="flex items-center gap-3">
               <span class="w-9 h-9 rounded-full bg-zinc-900 text-white flex items-center justify-center shrink-0"><i data-lucide="map-pin" class="w-4 h-4"></i></span>
               <div>
-                <p class="text-[10px] font-bold text-zinc-400 uppercase">Location</p>
+                <p class="notranslate text-[10px] font-bold text-zinc-400 uppercase">Location</p>
                 <p id="c-location" class="font-extrabold text-zinc-900">Pathum Thani, Thailand</p>
               </div>
             </div>
@@ -350,9 +383,9 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
           <div class="w-14 h-14 mx-auto rounded-full bg-zinc-100 flex items-center justify-center text-zinc-900">
             <i data-lucide="send" class="w-6 h-6"></i>
           </div>
-          <h3 id="c-card-name" class="text-base font-extrabold text-zinc-900">Asst.Prof.Dr.Waiwit Chanwimalueng</h3>
+          <h3 id="c-card-name" class="notranslate text-base font-extrabold text-zinc-900">Asst.Prof.Dr.Waiwit Chanwimalueng</h3>
           <p id="c-card-sub" class="text-xs text-zinc-500 leading-relaxed">คลิกปุ่มด้านล่างเพื่อส่งอีเมลติดต่อโดยตรง</p>
-          <a id="c-mailto-btn" href="mailto:waiwit.c@rsu.ac.th" class="block w-full py-3.5 rounded-full bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-extrabold uppercase tracking-wider transition">
+          <a id="c-mailto-btn" href="mailto:waiwit.c@rsu.ac.th" class="notranslate block w-full py-3.5 rounded-full bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-extrabold uppercase tracking-wider transition">
             SEND EMAIL NOW →
           </a>
         </div>
@@ -362,15 +395,15 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
     <!-- ================= FOOTER & VISITOR STATS ================= -->
     <footer class="max-w-6xl w-full mx-auto px-6 pt-12 pb-6">
       <div class="flex flex-col sm:flex-row justify-between items-center gap-2 text-[11px] font-semibold text-zinc-500 border-t border-zinc-300 pt-4 mb-2">
-        <span id="g-footer-left">Rangsit University • Pathum Thani, Thailand</span>
+        <span id="g-footer-left" class="notranslate">Rangsit University • Pathum Thani, Thailand</span>
         <div class="flex items-center gap-4">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 text-zinc-700 text-[10px] font-bold">
-            <i data-lucide="eye" class="w-3 h-3"></i> เข้าชมทั้งหมด: <strong id="stat-total-foot">-</strong> ครั้ง (วันนี้ <strong id="stat-today-foot">-</strong>)
+            <i data-lucide="eye" class="w-3 h-3"></i> เข้าชมทั้งหมด: <strong id="stat-total-foot" class="notranslate">-</strong> ครั้ง (วันนี้ <strong id="stat-today-foot" class="notranslate">-</strong>)
           </span>
-          <span id="g-footer-right">2026 all rights reserved waiwit.chan</span>
+          <span id="g-footer-right" class="notranslate">2026 all rights reserved waiwit.chan</span>
         </div>
       </div>
-      <div id="footer-giant-wrap" class="text-center overflow-hidden leading-none select-none">
+      <div id="footer-giant-wrap" class="notranslate text-center overflow-hidden leading-none select-none">
         <span id="g-footer-giant" class="text-[12vw] sm:text-[115px] font-black tracking-tighter text-zinc-900 inline-block -mb-4">
           WW/C waiwit.chan
         </span>
@@ -392,7 +425,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-zinc-900 absolute -bottom-0.5 -right-0.5"></span>
           </div>
           <div>
-            <p class="text-xs font-extrabold tracking-wide">WW/C Assistant</p>
+            <p class="notranslate text-xs font-extrabold tracking-wide">WW/C Assistant</p>
             <p class="text-[10px] text-zinc-400">ผู้ช่วยตอบคำถามตารางสอน & ข้อมูลอาจารย์</p>
           </div>
         </div>
@@ -416,38 +449,27 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       </form>
     </div>
 
-    <!-- ปุ่มเปิดแชตมุมขวาล่าง เพิ่ม Mascos-->
-     <!-- ปุ่มเปิดแชตแบบตัวการ์ตูนมาสคอต -->
+    <!-- ปุ่มเปิดแชตแบบตัวการ์ตูนมาสคอต -->
     <button onclick="toggleChatbot()" id="wwc-chat-fab" type="button" class="group flex items-center gap-2.5 cursor-pointer focus:outline-none">
-      <!-- ป้ายคำพูดด้านซ้าย -->
       <span class="px-3.5 py-2 rounded-2xl rounded-br-sm bg-white/95 backdrop-blur border border-zinc-200 shadow-lg text-xs font-extrabold text-zinc-800 group-hover:bg-zinc-900 group-hover:text-white group-hover:border-zinc-900 transition">
         ถามได้นะครับ! 💬
       </span>
 
-      <!-- ตัวตุ๊กตาการ์ตูน SVG -->
       <div class="mascot-float relative w-16 h-16 rounded-full bg-zinc-900 border-2 border-white shadow-2xl flex items-center justify-center group-hover:scale-110 transition duration-200">
-        <!-- จุดสถานะออนไลน์ -->
         <span class="w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white absolute top-0 right-0 animate-pulse"></span>
         
         <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- เสาอากาศ -->
           <line x1="32" y1="8" x2="32" y2="16" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
           <circle cx="32" cy="7" r="3.5" fill="#34d399"/>
-          <!-- หูสองข้าง -->
           <rect x="6" y="26" width="5" height="12" rx="2.5" fill="#a1a1aa"/>
           <rect x="53" y="26" width="5" height="12" rx="2.5" fill="#a1a1aa"/>
-          <!-- หัวการ์ตูน -->
           <rect x="12" y="16" width="40" height="32" rx="14" fill="#ffffff"/>
-          <!-- หน้าจอใบหน้า -->
           <rect x="17" y="22" width="30" height="20" rx="8" fill="#18181b"/>
-          <!-- ตาการ์ตูนน่ารักๆ -->
           <circle cx="25" cy="31" r="3.2" fill="#34d399"/>
           <circle cx="26" cy="30" r="1" fill="#ffffff"/>
           <circle cx="39" cy="31" r="3.2" fill="#34d399"/>
           <circle cx="40" cy="30" r="1" fill="#ffffff"/>
-          <!-- รอยยิ้ม -->
           <path d="M28 36.5C29.5 38.5 34.5 38.5 36 36.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
-          <!-- แก้มชมพูอ่อน -->
           <circle cx="21" cy="35" r="2" fill="#fb7185" opacity="0.6"/>
           <circle cx="43" cy="35" r="2" fill="#fb7185" opacity="0.6"/>
         </svg>
@@ -460,7 +482,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
   <script>
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAafbwqI1ZV-PJEPdWLhWTdTaxPeojAhg/exec';
 
-    const CACHE_KEY = 'wwc_resource_hub_cache_v11';
+    const CACHE_KEY = 'wwc_resource_hub_cache_v11_4';
     const HIT_SESSION_KEY = 'wwc_visited_session';
     lucide.createIcons();
 
@@ -471,7 +493,76 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
     let activeCategory = 'ALL';
     let latestPortfolioData = {};
     let chatbotInitialized = false;
+    let isBooksEnabled = false; // คุมจาก Key: show_books (ON / OFF) ในแท็บ 1_Global_Settings
 
+    // ==================== BOOKS VISIBILITY SWITCH ====================
+    function applyBooksVisibility(enabled) {
+      const navDesk = document.getElementById('nav-books');
+      const navMob = document.getElementById('nav-m-books');
+      if (navDesk) navDesk.classList.toggle('hidden', !enabled);
+      if (navMob) navMob.classList.toggle('hidden', !enabled);
+    }
+
+    // ==================== TH / EN TRANSLATION ENGINE (LEVEL 3) ====================
+    function googleTranslateElementInit() {
+      if (window.google && google.translate) {
+        new google.translate.TranslateElement({
+          pageLanguage: 'th',
+          includedLanguages: 'en,th',
+          autoDisplay: false
+        }, 'google_translate_element');
+      }
+    }
+
+    function setTransCookie(value, days) {
+      let expires = '';
+      if (days !== undefined) {
+        const d = new Date();
+        d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
+        expires = '; expires=' + d.toUTCString();
+      }
+      document.cookie = 'googtrans=' + value + expires + '; path=/';
+      const host = window.location.hostname;
+      if (host && host.includes('.')) {
+        document.cookie = 'googtrans=' + value + expires + '; path=/; domain=.' + host;
+        document.cookie = 'googtrans=' + value + expires + '; path=/; domain=' + host;
+      }
+    }
+
+    function getCurrentLangFromCookie() {
+      return document.cookie.includes('googtrans=/th/en') ? 'en' : 'th';
+    }
+
+    function updateLangButtonUI(lang) {
+      const btnTh = document.getElementById('lang-btn-th');
+      const btnEn = document.getElementById('lang-btn-en');
+      if (!btnTh || !btnEn) return;
+      const activeCls = 'px-2.5 py-1.5 rounded-full bg-zinc-900 text-white transition cursor-pointer';
+      const idleCls = 'px-2.5 py-1.5 rounded-full text-zinc-600 hover:text-zinc-900 transition cursor-pointer';
+      btnTh.className = (lang === 'th') ? activeCls : idleCls;
+      btnEn.className = (lang === 'en') ? activeCls : idleCls;
+    }
+
+    function setSiteLanguage(lang) {
+      updateLangButtonUI(lang);
+      if (lang === 'th') {
+        setTransCookie('', -1);
+        setTransCookie('/th/th', -1);
+        window.location.reload();
+        return;
+      }
+
+      setTransCookie('/th/en', 30);
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo) {
+        combo.value = 'en';
+        combo.dispatchEvent(new Event('change'));
+      } else {
+        window.location.reload();
+      }
+    }
+
+    // ==================== DATE & SCHEDULE HELPERS ====================
     function getFullThaiDateString(dateObj = new Date()) {
       const days = ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'];
       const months = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
@@ -545,15 +636,20 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
         if (pageEl) pageEl.classList.toggle('hidden', p !== target);
         const navEl = document.getElementById('nav-' + p);
         if (navEl) {
-          navEl.className = (p === target)
+          const hideCls = (p === 'books' && !isBooksEnabled) ? 'hidden ' : '';
+          navEl.className = hideCls + ((p === target)
             ? 'nav-link text-zinc-900 border-b-2 border-zinc-900 pb-1 uppercase'
-            : 'nav-link hover:text-zinc-900 transition uppercase';
+            : 'nav-link hover:text-zinc-900 transition uppercase');
         }
       });
 
       document.querySelectorAll('.nav-link-m').forEach(btn => {
-        const isAct = btn.getAttribute('data-target') === target;
-        btn.className = isAct ? 'nav-link-m px-3 py-1 rounded-full bg-zinc-900 text-white' : 'nav-link-m px-3 py-1 rounded-full bg-white/70';
+        const p = btn.getAttribute('data-target');
+        const hideCls = (p === 'books' && !isBooksEnabled) ? 'hidden ' : '';
+        const isAct = (p === target);
+        btn.className = hideCls + (isAct
+          ? 'nav-link-m px-3 py-1 rounded-full bg-zinc-900 text-white'
+          : 'nav-link-m px-3 py-1 rounded-full bg-white/70');
       });
 
       const giantWrap = document.getElementById('footer-giant-wrap');
@@ -563,6 +659,8 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      updateLangButtonUI(getCurrentLangFromCookie());
+
       const fullDate = getFullThaiDateString(new Date());
       setText('live-thai-date-home', fullDate);
       setText('live-thai-date-sched', fullDate);
@@ -605,6 +703,11 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
 
       const g = data.global || {};
       const h = data.home || {};
+
+      // อ่านสถานะเปิด-ปิดหน้า Books จากแท็บ 1_Global_Settings (Key: show_books)
+      const rawShowBooks = String(g.show_books || '').trim().toLowerCase();
+      isBooksEnabled = ['on', 'true', 'yes', '1', 'show', 'active'].includes(rawShowBooks);
+      applyBooksVisibility(isBooksEnabled);
 
       if (data.stats) {
         const total = Number(data.stats.total || 1).toLocaleString();
@@ -679,8 +782,9 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       if (isHidden) {
         if (!chatbotInitialized) {
           chatbotInitialized = true;
+          const booksHint = isBooksEnabled ? 'หนังสือ MEB, ' : '';
           appendBotMessage(
-            'สวัสดีครับ 👋 ผมเป็นผู้ช่วยของ <strong>ผศ.ดร.ไววิทย์ จันทร์วิเมลือง</strong><br>เลือกกดปุ่มคำถามด่วนด้านล่าง หรือพิมพ์ถามเรื่อง <em>ตารางสอน, วันสอบ, ลิงก์ Classroom/VAK, หนังสือ MEB หรือช่องทางติดต่อ</em> ได้เลยครับ'
+            `สวัสดีครับ 👋 ผมเป็นผู้ช่วยของ <strong>ผศ.ดร.ไววิทย์ จันทร์วิเมลือง</strong><br>เลือกกดปุ่มคำถามด่วนด้านล่าง หรือพิมพ์ถามเรื่อง <em>ตารางสอน, วันสอบ, ลิงก์ Classroom/VAK, ${booksHint}ประวัติผลงาน หรือช่องทางติดต่อ</em> ได้เลยครับ`
           );
           renderChatbotQuickButtons();
         }
@@ -699,7 +803,8 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
         'คาบสอนวันนี้',
         'วันสอบปลายภาค',
         'ตารางสอนทั้งหมด',
-        'หนังสือ MEB',
+        ...(isBooksEnabled ? ['หนังสือ MEB'] : []),
+        'ประวัติอาจารย์',
         'ติดต่ออาจารย์'
       ];
       const sheetQuick = (latestPortfolioData.chatbotFaq || [])
@@ -783,7 +888,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       const books = data.books || [];
       const g = data.global || {};
 
-      // 1. ค้นหาจากแท็บ 8_Chatbot_FAQ ก่อน (เพื่อให้อาจารย์คุมคำตอบเองได้จาก Google Sheets)
+      // 1. ค้นหาจากแท็บ 8_Chatbot_FAQ ก่อน
       for (const item of faqList) {
         const hitLabel = item.label && q === item.label.toLowerCase();
         const hitKeyword = (item.keywords || []).some(k => k && q.includes(k));
@@ -883,15 +988,21 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
         };
       }
 
-      // 6. ถามถึง "หนังสือ / ตำรา / MEB"
+      // 6. ถามถึง "หนังสือ / ตำรา / MEB" (ปรับคำตอบอัตโนมัติตามสถานะ show_books)
       if (q.includes('หนังสือ') || q.includes('meb') || q.includes('ตำรา') || q.includes('ebook') || q.includes('อีบุ๊ก') || q.includes('book')) {
-        const list = books.slice(0, 4).map(b => `• <strong>${b.title}</strong>`).join('<br>');
+        if (isBooksEnabled) {
+          const list = books.slice(0, 4).map(b => `• <strong>${b.title}</strong>`).join('<br>');
+          return {
+            html: `<strong>ผลงานตำราและอีบุ๊กบน MEB:</strong><br>${list || 'ดูรายชื่อหนังสือทั้งหมดได้ที่หน้า Books (MEB)'}`,
+            links: [
+              { text: 'ดูหน้าหนังสือทั้งหมด', url: '#books' },
+              { text: 'ไปที่ร้านค้า MEB ↗', url: g.meb_store_url || 'https://www.mebmarket.com' }
+            ]
+          };
+        }
         return {
-          html: `<strong>ผลงานตำราและอีบุ๊กบน MEB:</strong><br>${list || 'ดูรายชื่อหนังสือทั้งหมดได้ที่หน้า Books (MEB)'}`,
-          links: [
-            { text: 'ดูหน้าหนังสือทั้งหมด', url: '#books' },
-            { text: 'ไปที่ร้านค้า MEB ↗', url: g.meb_store_url || 'https://www.mebmarket.com' }
-          ]
+          html: 'ผลงานตำราและอีบุ๊กบน MEB อยู่ระหว่างการจัดทำและอัปเดตเพิ่มเติมครับ สามารถติดตามรายการตำราและผลงานวิจัยบางส่วนได้ในหน้าประวัติวิชาการ (About & CV)',
+          links: [{ text: 'ดูประวัติและผลงานวิชาการ (CV)', url: '#about' }]
         };
       }
 
@@ -907,7 +1018,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       if (q.includes('ติดต่อ') || q.includes('อีเมล') || q.includes('email') || q.includes('contact') || q.includes('อยู่ที่ไหน')) {
         const email = g.contact_email || 'waiwit.c@rsu.ac.th';
         return {
-          html: `<strong>ช่องทางติดต่ออาจารย์:</strong><br>• อีเมล: <strong>${email}</strong><br>• สังกัด: ${g.contact_affiliation || 'มหาวิทยาลัยรังสิต'}`,
+          html: `<strong>ช่องทางติดต่ออาจารย์:</strong><br>• อีเมล: <strong class="notranslate">${email}</strong><br>• สังกัด: ${g.contact_affiliation || 'มหาวิทยาลัยรังสิต'}`,
           links: [
             { text: 'ส่งอีเมลทันที ↗', url: 'mailto:' + email },
             { text: 'ไปที่หน้า Contact', url: '#contact' }
@@ -915,9 +1026,9 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
         };
       }
 
-      // Fallback กรณีไม่ตรงคำค้น
+      // Fallback
       return {
-        html: 'ขออภัยครับ ผมยังไม่มีข้อมูลตรงกับคำถามนี้ ลองพิมพ์รหัสวิชา (เช่น <strong>DAI103</strong>) หรือเลือกกดปุ่มคำถามด่วนด้านล่างได้เลยครับ',
+        html: 'ขออภัยครับ ผมยังไม่มีข้อมูลตรงกับคำถามนี้ ลองพิมพ์รหัสวิชา (เช่น <strong class="notranslate">DAI103</strong>) หรือเลือกกดปุ่มคำถามด่วนด้านล่างได้เลยครับ',
         links: [
           { text: 'ตารางสอน', url: '#schedule' },
           { text: 'ประวัติอาจารย์', url: '#about' },
@@ -934,7 +1045,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
         .replace(/"/g, '&quot;');
     }
 
-    // ==================== EXISTING PAGE RENDERERS ====================
+    // ==================== PAGE RENDERERS ====================
     function renderCvDetails(cvDetails, homeData, globalData) {
       const cvSheetImgs = cvDetails
         .filter(d => d.section === 'PROFILE_IMG' && d.link)
@@ -1018,11 +1129,11 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
 
       container.innerHTML = items.map((item, index) => `
         <li class="py-3.5 flex items-start justify-between gap-4 ${index >= limit ? 'cv-hidden-item' : ''}">
-          <div class="space-y-0.5">
+          <div class="space-y-1.5">
             <p class="text-sm font-bold text-zinc-900 leading-snug">${item.title}</p>
-            ${item.subtitle ? `<p class="text-xs text-zinc-500">${item.subtitle}</p>` : ''}
+            ${item.subtitle ? `<p class="text-xs font-semibold text-zinc-800 border-l-2 border-indigo-500 pl-2.5 leading-snug">${item.subtitle}</p>` : ''}
           </div>
-          ${item.year ? `<span class="shrink-0 px-3 py-1 rounded-full bg-white/90 border border-zinc-200/80 text-[11px] font-bold text-zinc-700">${item.year}</span>` : ''}
+          ${item.year ? `<span class="notranslate shrink-0 px-3 py-1 rounded-full bg-white/90 border border-zinc-200/80 text-[11px] font-bold text-zinc-700">${item.year}</span>` : ''}
         </li>
       `).join('');
 
@@ -1047,12 +1158,12 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
         const typeLabel = item.section === 'PUB_BOOK' ? 'Book / Textbook' : 'Research Article';
         return `
           <div class="bg-white/75 border border-white rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-sm ${index >= limit ? 'cv-hidden-item' : ''}">
-            <div class="space-y-1">
-              <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">
+            <div class="space-y-1.5">
+              <span class="notranslate inline-block text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">
                 ${typeLabel} ${item.year ? `• ${item.year}` : ''}
               </span>
               <p class="text-sm font-bold text-zinc-900 leading-snug">${item.title}</p>
-              ${item.subtitle ? `<p class="text-xs text-zinc-500">${item.subtitle}</p>` : ''}
+              ${item.subtitle ? `<p class="text-xs font-semibold text-zinc-800 border-l-2 border-indigo-500 pl-2.5 leading-snug">${item.subtitle}</p>` : ''}
             </div>
             ${item.link ? `
               <div>
@@ -1077,7 +1188,6 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       btn.textContent = `ดูทั้งหมด (+${hiddenCount} รายการ)`;
       let expanded = false;
 
-      // จำรายการที่ต้องซ่อนไว้ตั้งแต่ตอนสร้างปุ่ม
       const extraItems = scopeEl.querySelectorAll('.cv-hidden-item');
 
       btn.onclick = function() {
@@ -1087,7 +1197,6 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
         });
         btn.textContent = expanded ? 'ย่อรายการ' : `ดูทั้งหมด (+${hiddenCount} รายการ)`;
 
-        // พอย่อกลับ ให้เลื่อนหน้าจอขึ้นไปที่หัวหมวดนั้นอัตโนมัติ (เหมาะกับจอมือถือ)
         if (!expanded) {
           sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -1198,7 +1307,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
               <p class="text-xs text-zinc-300">${c.timeRoom}</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap pt-1">
-              <a href="${c.classroomUrl}" target="_blank" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-emerald-400 text-zinc-900 text-xs font-extrabold inline-flex items-center gap-1 transition">
+              <a href="${c.classroomUrl}" target="_blank" class="notranslate px-3.5 py-1.5 rounded-full bg-white hover:bg-emerald-400 text-zinc-900 text-xs font-extrabold inline-flex items-center gap-1 transition">
                 Classroom <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
               </a>
               ${hasVak ? `
@@ -1207,7 +1316,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
                 </a>
               ` : ''}
               ${hasSyllabus ? `
-                <a href="${c.syllabusUrl}" target="_blank" class="px-3.5 py-1.5 rounded-full bg-zinc-700 hover:bg-zinc-600 text-white text-xs font-bold inline-flex items-center gap-1 transition">
+                <a href="${c.syllabusUrl}" target="_blank" class="notranslate px-3.5 py-1.5 rounded-full bg-zinc-700 hover:bg-zinc-600 text-white text-xs font-bold inline-flex items-center gap-1 transition">
                   <i data-lucide="file-text" class="w-3.5 h-3.5 text-amber-300"></i> Syllabus ↗
                 </a>
               ` : ''}
@@ -1251,10 +1360,10 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
 
             <div class="rounded-xl border border-zinc-300/90 overflow-hidden bg-white shadow-sm">
               <div class="hidden sm:grid sm:grid-cols-12 bg-zinc-900 text-white text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-2">
-                <div class="col-span-1 text-center">#</div>
+                <div class="notranslate col-span-1 text-center">#</div>
                 <div class="col-span-2">วันที่</div>
                 <div class="col-span-5">Lecture (หัวข้อบรรยาย)</div>
-                <div class="col-span-4">Lab / Activity</div>
+                <div class="notranslate col-span-4">Lab / Activity</div>
               </div>
 
               <div class="divide-y divide-zinc-200/70">
@@ -1266,10 +1375,10 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
                   if (row.type === 'break') {
                     return `
                       <div class="px-3.5 py-1.5 bg-fuchsia-100/95 text-fuchsia-950 grid sm:grid-cols-12 gap-1 sm:gap-2 items-center text-[11px] sm:text-xs font-bold leading-tight">
-                        <div class="sm:col-span-1 text-center text-fuchsia-700">${row.no || '—'}</div>
-                        <div class="sm:col-span-2 text-fuchsia-800 font-extrabold">${row.date}</div>
+                        <div class="notranslate sm:col-span-1 text-center text-fuchsia-700">${row.no || '—'}</div>
+                        <div class="notranslate sm:col-span-2 text-fuchsia-800 font-extrabold">${row.date}</div>
                         <div class="sm:col-span-9 flex items-center gap-2">
-                          <span class="px-1.5 py-0.5 rounded bg-fuchsia-600 text-white text-[9px] font-extrabold uppercase shrink-0">Break</span>
+                          <span class="notranslate px-1.5 py-0.5 rounded bg-fuchsia-600 text-white text-[9px] font-extrabold uppercase shrink-0">Break</span>
                           <span>${row.lecture} ${row.lab ? '• ' + row.lab : ''}</span>
                         </div>
                       </div>
@@ -1301,12 +1410,12 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
                   return `
                     <div class="px-3.5 py-1.5 grid sm:grid-cols-12 gap-1 sm:gap-2 items-center text-[11px] sm:text-xs leading-tight transition ${rowStyle}">
                       <div class="sm:col-span-1 flex sm:justify-center items-center gap-2">
-                        <span class="font-extrabold ${isRowToday ? 'text-emerald-400' : ''}">${row.no || '•'}</span>
-                        <span class="sm:hidden font-bold">${row.date}</span>
+                        <span class="notranslate font-extrabold ${isRowToday ? 'text-emerald-400' : ''}">${row.no || '•'}</span>
+                        <span class="notranslate sm:hidden font-bold">${row.date}</span>
                         ${isRowToday ? '<span class="sm:hidden px-1.5 py-0.2 rounded bg-emerald-400 text-zinc-950 text-[9px] font-black">วันนี้</span>' : ''}
                       </div>
                       <div class="hidden sm:block sm:col-span-2 font-bold">
-                        ${row.date}
+                        <span class="notranslate">${row.date}</span>
                         ${isRowToday ? '<span class="ml-1 px-1.5 py-0.2 rounded bg-emerald-400 text-zinc-950 text-[9px] font-black">วันนี้</span>' : ''}
                       </div>
                       <div class="sm:col-span-5 ${lectureStyle}">
@@ -1323,7 +1432,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
           </div>
         ` : `
           <div class="rounded-2xl border border-dashed border-zinc-300 p-4 text-center text-xs text-zinc-500">
-            ยังไม่ได้เชื่อมต่อแท็บแผนการสอนรายสัปดาห์ (สามารถสร้างแท็บเช่น <strong>Plan_DAI103</strong> แล้วใส่ชื่อแท็บในคอลัมน์ H ของแท็บ 6_Teaching_Schedule)
+            ยังไม่ได้เชื่อมต่อแท็บแผนการสอนรายสัปดาห์ (สามารถสร้างแท็บเช่น <strong class="notranslate">Plan_DAI103</strong> แล้วใส่ชื่อแท็บในคอลัมน์ H ของแท็บ 6_Teaching_Schedule)
           </div>
         `;
 
@@ -1365,7 +1474,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 shrink-0">
-                  <a href="${c.classroomUrl}" target="_blank" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-bold shadow-sm transition">
+                  <a href="${c.classroomUrl}" target="_blank" onclick="event.stopPropagation()" class="notranslate inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-bold shadow-sm transition">
                     <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Google Classroom ↗
                   </a>
 
@@ -1390,7 +1499,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
                       <i data-lucide="flag" class="w-4 h-4"></i>
                     </span>
                     <div>
-                      <p class="text-[10px] font-extrabold uppercase tracking-widest text-rose-100">FINAL EXAMINATION • กำหนดการสอบปลายภาค</p>
+                      <p class="text-[10px] font-extrabold uppercase tracking-widest text-rose-100"><span class="notranslate">FINAL EXAMINATION</span> • กำหนดการสอบปลายภาค</p>
                       <p class="text-sm sm:text-base font-extrabold">${c.finalExam}</p>
                     </div>
                   </div>
@@ -1411,7 +1520,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       if (!pageBooks) return;
       pageBooks.innerHTML = books.map(b => `
         <div class="yoga-style-card rounded-[32px] p-6 relative overflow-hidden flex flex-col justify-between min-h-[380px] group">
-          <span class="absolute top-6 left-0 right-0 text-center text-6xl font-black tracking-tighter text-white/80 select-none pointer-events-none">${b.bgWord}</span>
+          <span class="notranslate absolute top-6 left-0 right-0 text-center text-6xl font-black tracking-tighter text-white/80 select-none pointer-events-none">${b.bgWord}</span>
           <div class="relative z-10 h-52 w-40 mx-auto mt-6 rounded-xl overflow-hidden shadow-xl border-2 border-white group-hover:scale-105 transition duration-500">
             <img src="${b.cover}" class="w-full h-full object-cover" alt="${b.title}">
           </div>
@@ -1420,7 +1529,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
             <h3 class="text-sm font-extrabold text-zinc-900 leading-snug">${b.title}</h3>
             <p class="text-[11px] text-zinc-600">${b.desc}</p>
             <div class="pt-1">
-              <a href="${b.link}" target="_blank" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-white/80 hover:bg-zinc-900 hover:text-white text-zinc-900 text-xs font-bold shadow-sm transition">
+              <a href="${b.link}" target="_blank" class="notranslate inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-white/80 hover:bg-zinc-900 hover:text-white text-zinc-900 text-xs font-bold shadow-sm transition">
                 ${bookCardBtnText}
               </a>
             </div>
@@ -1436,5 +1545,8 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       }
     }
   </script>
+
+  <!-- โหลด Google Translate Script แบบ Async -->
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 </body>
 </html>
