@@ -1,6 +1,7 @@
-<!--   419 Botv11 (with Smart Sheet-Driven Chatbot)
+<!--   419  with Bot v11.1 (with Smart Sheet-Driven Chatbot)
 https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAafbwqI1ZV-PJEPdWLhWTdTaxPeojAhg/exec
 -->
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -45,6 +46,15 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .chat-pop-in { animation: popInChat 0.2s ease-out; }
+
+    /* Chatbot Mascot Toon */
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .mascot-float { animation: mascotFloat 2.8s ease-in-out infinite; }
+
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-zinc-900 selection:text-white">
@@ -406,12 +416,44 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       </form>
     </div>
 
-    <!-- ปุ่มเปิดแชตมุมขวาล่าง -->
-    <button onclick="toggleChatbot()" id="wwc-chat-fab" type="button" class="h-13 px-5 py-3.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white shadow-xl border border-white/15 flex items-center gap-2.5 transition hover:-translate-y-0.5 cursor-pointer">
-      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-      <i data-lucide="message-circle" class="w-4 h-4"></i>
-      <span class="text-xs font-extrabold tracking-wide">สอบถามข้อมูล</span>
+    <!-- ปุ่มเปิดแชตมุมขวาล่าง เพิ่ม Mascos-->
+     <!-- ปุ่มเปิดแชตแบบตัวการ์ตูนมาสคอต -->
+    <button onclick="toggleChatbot()" id="wwc-chat-fab" type="button" class="group flex items-center gap-2.5 cursor-pointer focus:outline-none">
+      <!-- ป้ายคำพูดด้านซ้าย -->
+      <span class="px-3.5 py-2 rounded-2xl rounded-br-sm bg-white/95 backdrop-blur border border-zinc-200 shadow-lg text-xs font-extrabold text-zinc-800 group-hover:bg-zinc-900 group-hover:text-white group-hover:border-zinc-900 transition">
+        ถามได้นะครับ! 💬
+      </span>
+
+      <!-- ตัวตุ๊กตาการ์ตูน SVG -->
+      <div class="mascot-float relative w-16 h-16 rounded-full bg-zinc-900 border-2 border-white shadow-2xl flex items-center justify-center group-hover:scale-110 transition duration-200">
+        <!-- จุดสถานะออนไลน์ -->
+        <span class="w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white absolute top-0 right-0 animate-pulse"></span>
+        
+        <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- เสาอากาศ -->
+          <line x1="32" y1="8" x2="32" y2="16" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="32" cy="7" r="3.5" fill="#34d399"/>
+          <!-- หูสองข้าง -->
+          <rect x="6" y="26" width="5" height="12" rx="2.5" fill="#a1a1aa"/>
+          <rect x="53" y="26" width="5" height="12" rx="2.5" fill="#a1a1aa"/>
+          <!-- หัวการ์ตูน -->
+          <rect x="12" y="16" width="40" height="32" rx="14" fill="#ffffff"/>
+          <!-- หน้าจอใบหน้า -->
+          <rect x="17" y="22" width="30" height="20" rx="8" fill="#18181b"/>
+          <!-- ตาการ์ตูนน่ารักๆ -->
+          <circle cx="25" cy="31" r="3.2" fill="#34d399"/>
+          <circle cx="26" cy="30" r="1" fill="#ffffff"/>
+          <circle cx="39" cy="31" r="3.2" fill="#34d399"/>
+          <circle cx="40" cy="30" r="1" fill="#ffffff"/>
+          <!-- รอยยิ้ม -->
+          <path d="M28 36.5C29.5 38.5 34.5 38.5 36 36.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- แก้มชมพูอ่อน -->
+          <circle cx="21" cy="35" r="2" fill="#fb7185" opacity="0.6"/>
+          <circle cx="43" cy="35" r="2" fill="#fb7185" opacity="0.6"/>
+        </svg>
+      </div>
     </button>
+
   </div>
 
   <!-- ================= SCRIPT เชื่อมต่อ GOOGLE SHEETS & SPA ROUTER ================= -->
