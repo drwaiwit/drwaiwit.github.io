@@ -1,4 +1,4 @@
-<!--   483  with Bot v12 (Sheet-Controlled show_books ON/OFF + CV Left Accent Bar + TH/EN Translate with notranslate)
+<!--   472  with Bot v12.0 (Hybrid Gemini AI Chatbot + Sheet-Controlled show_books ON/OFF + CV Left Accent Bar + TH/EN Translate)
 https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAafbwqI1ZV-PJEPdWLhWTdTaxPeojAhg/exec
 -->
 
@@ -60,7 +60,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       box-shadow: none !important;
     }
 
-    /* Chatbot Scrollbar */
+    /* Chatbot Scrollbar & Animations */
     #wwc-chat-messages::-webkit-scrollbar { width: 5px; }
     #wwc-chat-messages::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 999px; }
     @keyframes popInChat {
@@ -69,7 +69,6 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
     }
     .chat-pop-in { animation: popInChat 0.2s ease-out; }
 
-    /* Chatbot Mascot Toon */
     @keyframes mascotFloat {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-6px); }
@@ -79,7 +78,6 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
 </head>
 <body class="min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-zinc-900 selection:text-white">
 
-  <!-- Container ลับสำหรับ Google Translate Engine -->
   <div id="google_translate_element" aria-hidden="true"></div>
 
   <div id="app-wrapper" class="opacity-0 app-ready-transition min-h-screen flex flex-col justify-between">
@@ -94,14 +92,12 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       <nav class="notranslate hidden md:flex items-center space-x-7 text-[11px] font-bold tracking-widest uppercase text-zinc-500">
         <button onclick="switchPage('home')" id="nav-home" class="nav-link text-zinc-900 border-b-2 border-zinc-900 pb-1 uppercase">HUB HOME</button>
         <button onclick="switchPage('schedule')" id="nav-schedule" class="nav-link hover:text-zinc-900 transition uppercase">SCHEDULE</button>
-        <!-- เปิด-ปิดอัตโนมัติจาก Key: show_books (ON / OFF) ในแท็บ 1_Global_Settings -->
         <button onclick="switchPage('books')" id="nav-books" class="hidden nav-link hover:text-zinc-900 transition uppercase">BOOKS (MEB)</button>
         <button onclick="switchPage('about')" id="nav-about" class="nav-link hover:text-zinc-900 transition uppercase">ABOUT & CV</button>
         <button onclick="switchPage('contact')" id="nav-contact" class="nav-link hover:text-zinc-900 transition uppercase">CONTACT</button>
       </nav>
 
       <div class="notranslate flex items-center gap-2">
-        <!-- ปุ่มสลับภาษา TH | EN -->
         <div class="inline-flex items-center p-0.5 rounded-full bg-white/75 border border-zinc-300/90 shadow-sm text-[10px] font-extrabold tracking-wider">
           <button type="button" id="lang-btn-th" onclick="setSiteLanguage('th')" class="px-2.5 py-1.5 rounded-full bg-zinc-900 text-white transition cursor-pointer">TH</button>
           <button type="button" id="lang-btn-en" onclick="setSiteLanguage('en')" class="px-2.5 py-1.5 rounded-full text-zinc-600 hover:text-zinc-900 transition cursor-pointer">EN</button>
@@ -117,7 +113,6 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
     <div class="notranslate flex md:hidden justify-center gap-2 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-zinc-600 flex-wrap">
       <button onclick="switchPage('home')" id="nav-m-home" class="nav-link-m px-3 py-1 rounded-full bg-zinc-900 text-white" data-target="home">HUB</button>
       <button onclick="switchPage('schedule')" id="nav-m-schedule" class="nav-link-m px-3 py-1 rounded-full bg-white/70" data-target="schedule">SCHEDULE</button>
-      <!-- เปิด-ปิดอัตโนมัติจาก Key: show_books (ON / OFF) ในแท็บ 1_Global_Settings -->
       <button onclick="switchPage('books')" id="nav-m-books" class="hidden nav-link-m px-3 py-1 rounded-full bg-white/70" data-target="books">BOOKS</button>
       <button onclick="switchPage('about')" id="nav-m-about" class="nav-link-m px-3 py-1 rounded-full bg-white/70" data-target="about">ABOUT & CV</button>
       <button onclick="switchPage('contact')" id="nav-m-contact" class="nav-link-m px-3 py-1 rounded-full bg-white/70" data-target="contact">CONTACT</button>
@@ -258,7 +253,6 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
     <main id="page-about" class="page-section hidden max-w-6xl w-full mx-auto px-6 py-8 flex-1">
       <div class="grid lg:grid-cols-12 gap-8 items-start">
         
-        <!-- คอลัมน์ซ้าย: Sticky Profile Card -->
         <aside class="lg:col-span-4 lg:sticky lg:top-8 bento-card rounded-[32px] p-6 sm:p-7 space-y-5">
           <div id="cv-profile-slider" class="w-full aspect-[3/4] rounded-2xl overflow-hidden bg-zinc-200/80 relative">
             <div id="cv-profile-placeholder" class="w-full h-full flex flex-col items-center justify-center text-zinc-400 p-6 text-center">
@@ -295,7 +289,6 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
           </a>
         </aside>
 
-        <!-- คอลัมน์ขวา: รายละเอียดทางวิชาการ 5 หมวด -->
         <div class="lg:col-span-8 space-y-6">
           <section class="bento-card rounded-[30px] p-6 sm:p-7">
             <div class="flex items-baseline justify-between gap-2 border-b border-zinc-200/80 pb-3.5 mb-4">
@@ -412,12 +405,10 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
 
   </div>
 
-  <!-- ================= FLOATING SMART CHATBOT WIDGET ================= -->
+  <!-- ================= FLOATING HYBRID AI CHATBOT WIDGET ================= -->
   <div id="wwc-chatbot-root" class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
     
-    <!-- หน้าต่างแชต -->
     <div id="wwc-chat-window" class="hidden chat-pop-in w-[calc(100vw-2.5rem)] sm:w-[370px] max-h-[540px] bg-white/95 backdrop-blur-xl border border-zinc-200/90 rounded-[28px] shadow-2xl flex flex-col overflow-hidden">
-      <!-- หัวกล่องแชต -->
       <div class="bg-zinc-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center relative">
@@ -425,8 +416,11 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-zinc-900 absolute -bottom-0.5 -right-0.5"></span>
           </div>
           <div>
-            <p class="notranslate text-xs font-extrabold tracking-wide">WW/C Assistant</p>
-            <p class="text-[10px] text-zinc-400">ผู้ช่วยตอบคำถามตารางสอน & ข้อมูลอาจารย์</p>
+            <div class="flex items-center gap-1.5">
+              <p class="notranslate text-xs font-extrabold tracking-wide">WW/C Assistant</p>
+              <span class="notranslate px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-extrabold">AI</span>
+            </div>
+            <p class="text-[10px] text-zinc-400">ผู้ช่วย AI ตอบคำถามตารางสอน & ข้อมูลอาจารย์</p>
           </div>
         </div>
         <button onclick="toggleChatbot()" type="button" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition" aria-label="ปิดแชต">
@@ -434,30 +428,25 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
         </button>
       </div>
 
-      <!-- พื้นที่ข้อความ -->
       <div id="wwc-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-zinc-50/70 min-h-[260px] max-h-[340px]"></div>
 
-      <!-- ปุ่มคำถามลัด (Quick Replies) -->
       <div id="wwc-chat-quick" class="px-4 py-2.5 bg-white border-t border-zinc-100 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap shrink-0"></div>
 
-      <!-- ช่องพิมพ์ข้อความ -->
       <form onsubmit="handleChatSubmit(event)" class="p-3 bg-white border-t border-zinc-200/80 flex items-center gap-2 shrink-0">
-        <input id="wwc-chat-input" type="text" autocomplete="off" placeholder="พิมพ์คำถาม เช่น วันนี้มีเรียนไหม, สอบวันไหน..." class="flex-1 px-4 py-2.5 rounded-full bg-zinc-100 text-xs font-medium text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900">
-        <button type="submit" class="w-9 h-9 rounded-full bg-zinc-900 hover:bg-zinc-700 text-white flex items-center justify-center shrink-0 transition" aria-label="ส่งข้อความ">
+        <input id="wwc-chat-input" type="text" autocomplete="off" placeholder="ถามได้ทั้งไทยและอังกฤษ เช่น สัปดาห์หน้าเรียนอะไร..." class="flex-1 px-4 py-2.5 rounded-full bg-zinc-100 text-xs font-medium text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900">
+        <button id="wwc-chat-submit" type="submit" class="w-9 h-9 rounded-full bg-zinc-900 hover:bg-zinc-700 disabled:opacity-40 text-white flex items-center justify-center shrink-0 transition" aria-label="ส่งข้อความ">
           <i data-lucide="send" class="w-4 h-4"></i>
         </button>
       </form>
     </div>
 
-    <!-- ปุ่มเปิดแชตแบบตัวการ์ตูนมาสคอต -->
     <button onclick="toggleChatbot()" id="wwc-chat-fab" type="button" class="group flex items-center gap-2.5 cursor-pointer focus:outline-none">
       <span class="px-3.5 py-2 rounded-2xl rounded-br-sm bg-white/95 backdrop-blur border border-zinc-200 shadow-lg text-xs font-extrabold text-zinc-800 group-hover:bg-zinc-900 group-hover:text-white group-hover:border-zinc-900 transition">
-        ถามได้นะครับ! 💬
+        ถาม AI ได้นะครับ! 💬
       </span>
 
       <div class="mascot-float relative w-16 h-16 rounded-full bg-zinc-900 border-2 border-white shadow-2xl flex items-center justify-center group-hover:scale-110 transition duration-200">
         <span class="w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white absolute top-0 right-0 animate-pulse"></span>
-        
         <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" xmlns="http://www.w3.org/2000/svg">
           <line x1="32" y1="8" x2="32" y2="16" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
           <circle cx="32" cy="7" r="3.5" fill="#34d399"/>
@@ -478,11 +467,11 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
 
   </div>
 
-  <!-- ================= SCRIPT เชื่อมต่อ GOOGLE SHEETS & SPA ROUTER ================= -->
+  <!-- ================= SCRIPT เชื่อมต่อ GOOGLE SHEETS & HYBRID AI ================= -->
   <script>
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAafbwqI1ZV-PJEPdWLhWTdTaxPeojAhg/exec';
 
-    const CACHE_KEY = 'wwc_resource_hub_cache_v11_4';
+    const CACHE_KEY = 'wwc_resource_hub_cache_v12';
     const HIT_SESSION_KEY = 'wwc_visited_session';
     lucide.createIcons();
 
@@ -493,7 +482,9 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
     let activeCategory = 'ALL';
     let latestPortfolioData = {};
     let chatbotInitialized = false;
-    let isBooksEnabled = false; // คุมจาก Key: show_books (ON / OFF) ในแท็บ 1_Global_Settings
+    let isBooksEnabled = false;
+    let isAiLoading = false;
+    let lastAiCallTime = 0;
 
     // ==================== BOOKS VISIBILITY SWITCH ====================
     function applyBooksVisibility(enabled) {
@@ -704,7 +695,6 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       const g = data.global || {};
       const h = data.home || {};
 
-      // อ่านสถานะเปิด-ปิดหน้า Books จากแท็บ 1_Global_Settings (Key: show_books)
       const rawShowBooks = String(g.show_books || '').trim().toLowerCase();
       isBooksEnabled = ['on', 'true', 'yes', '1', 'show', 'active'].includes(rawShowBooks);
       applyBooksVisibility(isBooksEnabled);
@@ -772,7 +762,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       lucide.createIcons();
     }
 
-    // ==================== SMART CHATBOT ENGINE ====================
+    // ==================== V12.0 HYBRID AI CHATBOT ENGINE ====================
     function toggleChatbot() {
       const win = document.getElementById('wwc-chat-window');
       if (!win) return;
@@ -784,7 +774,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
           chatbotInitialized = true;
           const booksHint = isBooksEnabled ? 'หนังสือ MEB, ' : '';
           appendBotMessage(
-            `สวัสดีครับ 👋 ผมเป็นผู้ช่วยของ <strong>ผศ.ดร.ไววิทย์ จันทร์วิเมลือง</strong><br>เลือกกดปุ่มคำถามด่วนด้านล่าง หรือพิมพ์ถามเรื่อง <em>ตารางสอน, วันสอบ, ลิงก์ Classroom/VAK, ${booksHint}ประวัติผลงาน หรือช่องทางติดต่อ</em> ได้เลยครับ`
+            `สวัสดีครับ 👋 ผมเป็นผู้ช่วย AI ของ <strong>ผศ.ดร.ไววิทย์ จันทร์วิเมลือง</strong><br>เลือกกดปุ่มคำถามด่วนด้านล่าง หรือพิมพ์ถามเป็นภาษาพูด (ไทย/อังกฤษ) เกี่ยวกับ <em>ตารางสอน, แผน 15 สัปดาห์, วันสอบ, ${booksHint}ประวัติผลงาน หรือช่องทางติดต่อ</em> ได้เลยครับ`
           );
           renderChatbotQuickButtons();
         }
@@ -821,6 +811,7 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
 
     function handleChatSubmit(e) {
       e.preventDefault();
+      if (isAiLoading) return;
       const input = document.getElementById('wwc-chat-input');
       if (!input) return;
       const q = input.value.trim();
@@ -830,11 +821,97 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
     }
 
     function askChatbot(question) {
+      if (isAiLoading) return;
       appendUserMessage(question);
-      setTimeout(() => {
-        const reply = generateBotReply(question);
-        appendBotMessage(reply.html, reply.links);
-      }, 180);
+
+      // ชั้นที่ 1: เช็กคำตอบด่วนจากข้อมูลหน้าเว็บก่อน (เร็วทันที ไม่เสียโควต้า API)
+      const localReply = generateLocalReply(question);
+      if (localReply) {
+        setTimeout(() => {
+          appendBotMessage(localReply.html, localReply.links);
+        }, 160);
+        return;
+      }
+
+      // ชั้นที่ 2: ส่งต่อไปให้ Gemini API ใน Google Apps Script ช่วยตอบ
+      askGeminiBackend(question);
+    }
+
+    async function askGeminiBackend(question) {
+      const now = Date.now();
+      if (now - lastAiCallTime < 3000) {
+        appendBotMessage('กรุณารอสักครู่ (3 วินาที) ก่อนส่งคำถามถัดไปนะครับ');
+        return;
+      }
+
+      isAiLoading = true;
+      lastAiCallTime = now;
+      const submitBtn = document.getElementById('wwc-chat-submit');
+      if (submitBtn) submitBtn.disabled = true;
+
+      const loadingId = appendTypingBubble();
+
+      try {
+        const res = await fetch(`${GAS_API_URL}?action=chat&q=${encodeURIComponent(question)}&t=${Date.now()}`, {
+          redirect: 'follow'
+        });
+        const data = await res.json();
+        removeTypingBubble(loadingId);
+
+        if (data && data.ok && data.answer) {
+          appendBotMessage(formatAiMarkdown(data.answer));
+        } else {
+          showGracefulFallback();
+        }
+      } catch (err) {
+        removeTypingBubble(loadingId);
+        showGracefulFallback();
+      } finally {
+        isAiLoading = false;
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+
+    function showGracefulFallback() {
+      appendBotMessage(
+        'ขออภัยครับ ขณะนี้ระบบ AI ยังไม่พร้อมใช้งาน ลองพิมพ์รหัสวิชา (เช่น <strong class="notranslate">DAI103</strong>) หรือเลือกกดปุ่มคำถามด่วนด้านล่างได้เลยครับ',
+        [
+          { text: 'ตารางสอน', url: '#schedule' },
+          { text: 'ประวัติอาจารย์', url: '#about' },
+          { text: 'ติดต่ออาจารย์', url: '#contact' }
+        ]
+      );
+    }
+
+    function appendTypingBubble() {
+      const box = document.getElementById('wwc-chat-messages');
+      if (!box) return '';
+      const id = 'typing-' + Date.now();
+      const div = document.createElement('div');
+      div.id = id;
+      div.className = 'flex justify-start';
+      div.innerHTML = `
+        <div class="px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-white border border-zinc-200/90 text-zinc-500 text-xs shadow-sm flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+          <span>AI กำลังค้นหาข้อมูลให้ครับ...</span>
+        </div>
+      `;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return id;
+    }
+
+    function removeTypingBubble(id) {
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    }
+
+    function formatAiMarkdown(text) {
+      return escapeHtml(text)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" class="underline font-bold text-indigo-700 break-all">$1</a>')
+        .replace(/\n/g, '<br>');
     }
 
     function appendUserMessage(text) {
@@ -880,7 +957,8 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       lucide.createIcons();
     }
 
-    function generateBotReply(rawQuery) {
+    // คืนค่าคำตอบเฉพาะคำถามด่วน/ตรงเป๊ะ ถ้าเป็นคำถามซับซ้อนจะคืน null เพื่อส่งต่อให้ Gemini AI
+    function generateLocalReply(rawQuery) {
       const q = String(rawQuery || '').toLowerCase().trim();
       const data = latestPortfolioData || {};
       const faqList = data.chatbotFaq || [];
@@ -891,15 +969,15 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       // 1. ค้นหาจากแท็บ 8_Chatbot_FAQ ก่อน
       for (const item of faqList) {
         const hitLabel = item.label && q === item.label.toLowerCase();
-        const hitKeyword = (item.keywords || []).some(k => k && q.includes(k));
+        const hitKeyword = (item.keywords || []).some(k => k && q === k.toLowerCase().trim());
         if (hitLabel || hitKeyword) {
           const links = (item.linkUrl) ? [{ text: item.linkText || 'เปิดลิงก์ ↗', url: item.linkUrl }] : [];
           return { html: escapeHtml(item.answer).replace(/\n/g, '<br>'), links };
         }
       }
 
-      // 2. ถามถึง "คาบสอนวันนี้"
-      if (q.includes('วันนี้') || q.includes('today')) {
+      // 2. ปุ่มด่วน "คาบสอนวันนี้"
+      if (q === 'คาบสอนวันนี้' || q === 'วันนี้มีเรียนไหม' || q === 'today') {
         const todayObj = new Date();
         const todayStart = new Date(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
         const todayIdx = todayObj.getDay();
@@ -930,38 +1008,39 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
         };
       }
 
-      // 3. ถามถึงรายวิชาเฉพาะเจาะจง (เช่น DAI103, RSU164)
-      const matchedCourse = schedule.find(c => {
-        const courseNorm = String(c.course || '').toLowerCase().replace(/\s+/g, '');
-        const qNorm = q.replace(/\s+/g, '');
-        const codeMatch = String(c.course || '').match(/[A-Za-z]{2,4}\s*\d{3}/);
-        const codeNorm = codeMatch ? codeMatch[0].toLowerCase().replace(/\s+/g, '') : '';
-        return (codeNorm && qNorm.includes(codeNorm)) || (qNorm.length >= 4 && courseNorm.includes(qNorm));
-      });
-      if (matchedCourse) {
-        const links = [];
-        if (matchedCourse.classroomUrl && matchedCourse.classroomUrl.startsWith('http')) {
-          links.push({ text: 'Google Classroom ↗', url: matchedCourse.classroomUrl });
-        }
-        if (matchedCourse.vakUrl && matchedCourse.vakUrl.startsWith('http')) {
-          links.push({ text: 'แบบประเมิน VAK ↗', url: matchedCourse.vakUrl });
-        }
-        if (matchedCourse.syllabusUrl && matchedCourse.syllabusUrl.startsWith('http')) {
-          links.push({ text: 'Syllabus ↗', url: matchedCourse.syllabusUrl });
-        }
-        links.push({ text: 'ดูแผนการเรียน 15 สัปดาห์', url: '#schedule' });
+      // 3. พิมพ์รหัสวิชาสั้นๆ โดยตรง (เช่น DAI103, RSU164)
+      if (q.length <= 12) {
+        const matchedCourse = schedule.find(c => {
+          const qNorm = q.replace(/\s+/g, '');
+          const codeMatch = String(c.course || '').match(/[A-Za-z]{2,4}\s*\d{3}/);
+          const codeNorm = codeMatch ? codeMatch[0].toLowerCase().replace(/\s+/g, '') : '';
+          return codeNorm && qNorm === codeNorm;
+        });
+        if (matchedCourse) {
+          const links = [];
+          if (matchedCourse.classroomUrl && matchedCourse.classroomUrl.startsWith('http')) {
+            links.push({ text: 'Google Classroom ↗', url: matchedCourse.classroomUrl });
+          }
+          if (matchedCourse.vakUrl && matchedCourse.vakUrl.startsWith('http')) {
+            links.push({ text: 'แบบประเมิน VAK ↗', url: matchedCourse.vakUrl });
+          }
+          if (matchedCourse.syllabusUrl && matchedCourse.syllabusUrl.startsWith('http')) {
+            links.push({ text: 'Syllabus ↗', url: matchedCourse.syllabusUrl });
+          }
+          links.push({ text: 'ดูแผนการเรียน 15 สัปดาห์', url: '#schedule' });
 
-        return {
-          html: `<strong>${matchedCourse.course}</strong><br>
-                 • <strong>เวลา/ห้อง:</strong> ${matchedCourse.timeRoom}<br>
-                 ${matchedCourse.finalExam ? `• <strong>สอบปลายภาค:</strong> ${matchedCourse.finalExam}<br>` : ''}
-                 ${matchedCourse.desc ? `<span class="text-zinc-500">${matchedCourse.desc}</span>` : ''}`,
-          links
-        };
+          return {
+            html: `<strong>${matchedCourse.course}</strong><br>
+                   • <strong>เวลา/ห้อง:</strong> ${matchedCourse.timeRoom}<br>
+                   ${matchedCourse.finalExam ? `• <strong>สอบปลายภาค:</strong> ${matchedCourse.finalExam}<br>` : ''}
+                   ${matchedCourse.desc ? `<span class="text-zinc-500">${matchedCourse.desc}</span>` : ''}`,
+            links
+          };
+        }
       }
 
-      // 4. ถามถึง "วันสอบปลายภาค"
-      if (q.includes('สอบ') || q.includes('final') || q.includes('exam')) {
+      // 4. ปุ่มด่วน "วันสอบปลายภาค"
+      if (q === 'วันสอบปลายภาค' || q === 'สอบปลายภาค') {
         const examList = schedule.filter(c => c.finalExam);
         if (examList.length === 0) {
           return {
@@ -976,8 +1055,8 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
         };
       }
 
-      // 5. ถามถึง "ตารางสอน / Classroom / แผนการสอน"
-      if (q.includes('ตารางสอน') || q.includes('เรียน') || q.includes('classroom') || q.includes('syllabus') || q.includes('แผนการสอน')) {
+      // 5. ปุ่มด่วน "ตารางสอนทั้งหมด"
+      if (q === 'ตารางสอนทั้งหมด' || q === 'ตารางสอน') {
         if (schedule.length === 0) {
           return { html: 'ยังไม่มีข้อมูลตารางสอนในภาคการศึกษานี้ครับ', links: [{ text: 'เปิดหน้า Schedule', url: '#schedule' }] };
         }
@@ -988,8 +1067,8 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
         };
       }
 
-      // 6. ถามถึง "หนังสือ / ตำรา / MEB" (ปรับคำตอบอัตโนมัติตามสถานะ show_books)
-      if (q.includes('หนังสือ') || q.includes('meb') || q.includes('ตำรา') || q.includes('ebook') || q.includes('อีบุ๊ก') || q.includes('book')) {
+      // 6. ปุ่มด่วน "หนังสือ MEB"
+      if (q === 'หนังสือ meb') {
         if (isBooksEnabled) {
           const list = books.slice(0, 4).map(b => `• <strong>${b.title}</strong>`).join('<br>');
           return {
@@ -1006,16 +1085,16 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
         };
       }
 
-      // 7. ถามถึง "ประวัติ / อาจารย์ / CV / วิจัย"
-      if (q.includes('ประวัติ') || q.includes('cv') || q.includes('อาจารย์') || q.includes('วิจัย') || q.includes('ผลงาน') || q.includes('about')) {
+      // 7. ปุ่มด่วน "ประวัติอาจารย์"
+      if (q === 'ประวัติอาจารย์') {
         return {
           html: `<strong>ผศ.ดร.ไววิทย์ จันทร์วิเมลือง</strong><br>อาจารย์ประจำสาขาวิชาเทคโนโลยีสารสนเทศ วิทยาลัยนวัตกรรมดิจิทัลเทคโนโลยี มหาวิทยาลัยรังสิต เชี่ยวชาญด้าน UX/UI, HCI และ AI for UX ครับ`,
           links: [{ text: 'ดูประวัติและผลงานวิชาการ (CV)', url: '#about' }]
         };
       }
 
-      // 8. ถามถึง "ติดต่อ / อีเมล"
-      if (q.includes('ติดต่อ') || q.includes('อีเมล') || q.includes('email') || q.includes('contact') || q.includes('อยู่ที่ไหน')) {
+      // 8. ปุ่มด่วน "ติดต่ออาจารย์"
+      if (q === 'ติดต่ออาจารย์') {
         const email = g.contact_email || 'waiwit.c@rsu.ac.th';
         return {
           html: `<strong>ช่องทางติดต่ออาจารย์:</strong><br>• อีเมล: <strong class="notranslate">${email}</strong><br>• สังกัด: ${g.contact_affiliation || 'มหาวิทยาลัยรังสิต'}`,
@@ -1026,15 +1105,8 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
         };
       }
 
-      // Fallback
-      return {
-        html: 'ขออภัยครับ ผมยังไม่มีข้อมูลตรงกับคำถามนี้ ลองพิมพ์รหัสวิชา (เช่น <strong class="notranslate">DAI103</strong>) หรือเลือกกดปุ่มคำถามด่วนด้านล่างได้เลยครับ',
-        links: [
-          { text: 'ตารางสอน', url: '#schedule' },
-          { text: 'ประวัติอาจารย์', url: '#about' },
-          { text: 'ติดต่ออาจารย์', url: '#contact' }
-        ]
-      };
+      // คำถามอื่นๆ ทั้งหมด (ภาษาพูด, คำถามเจาะจงสัปดาห์, ภาษาอังกฤษ) ส่งต่อให้ Gemini AI
+      return null;
     }
 
     function escapeHtml(str) {
@@ -1546,7 +1618,6 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
     }
   </script>
 
-  <!-- โหลด Google Translate Script แบบ Async -->
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 </body>
 </html>
