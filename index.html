@@ -1,4 +1,4 @@
-<!--   419  with Bot v11.1 (with Smart Sheet-Driven Chatbot)
+<!--   419  with Bot v11.2 (with Smart Sheet-Driven Chatbot) แก้ไขปุ่มย่อ
 https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAafbwqI1ZV-PJEPdWLhWTdTaxPeojAhg/exec
 -->
 
@@ -1077,12 +1077,20 @@ https://script.google.com/macros/s/AKfycbyG8KRsWwV7GhLgMQHBg-pkmDW76TvHvkPSxxAaf
       btn.textContent = `ดูทั้งหมด (+${hiddenCount} รายการ)`;
       let expanded = false;
 
+      // จำรายการที่ต้องซ่อนไว้ตั้งแต่ตอนสร้างปุ่ม
+      const extraItems = scopeEl.querySelectorAll('.cv-hidden-item');
+
       btn.onclick = function() {
         expanded = !expanded;
-        scopeEl.querySelectorAll('.cv-hidden-item').forEach(el => {
+        extraItems.forEach(el => {
           el.classList.toggle('cv-hidden-item', !expanded);
         });
         btn.textContent = expanded ? 'ย่อรายการ' : `ดูทั้งหมด (+${hiddenCount} รายการ)`;
+
+        // พอย่อกลับ ให้เลื่อนหน้าจอขึ้นไปที่หัวหมวดนั้นอัตโนมัติ (เหมาะกับจอมือถือ)
+        if (!expanded) {
+          sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       };
       sectionEl.appendChild(btn);
     }
