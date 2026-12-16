@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Bubble Shooter ภาษาไทย — Avengers • JLA • ยิงไข่</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-theme="avengers">
+  <div class="app-shell">
+    <!-- แถบหัวข้อและควบคุมหลัก -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🎯</span>
+        <div class="brand-text">
+          <h1>Bubble Shooter</h1>
+          <span id="themeSubtitle" class="brand-sub">โหมดทีม Avengers</span>
+        </div>
+      </div>
+
+      <!-- ปุ่มสลับธีม 3 โหมด -->
+      <nav class="theme-switcher" aria-label="เลือกธีมเกม">
+        <button type="button" class="theme-btn active" data-theme-select="avengers">
+          <span class="theme-dot dot-avengers"></span>ทีม Avengers
+        </button>
+        <button type="button" class="theme-btn" data-theme-select="jla">
+          <span class="theme-dot dot-jla"></span>ทีม JLA
+        </button>
+        <button type="button" class="theme-btn" data-theme-select="eggs">
+          <span class="theme-dot dot-eggs"></span>ยิงไข่
+        </button>
+      </nav>
+
+      <!-- ปุ่มเครื่องมือ -->
+      <div class="top-actions">
+        <button type="button" id="btnLeaderboard" class="action-btn btn-gold" title="ดูตารางอันดับสูงสุด">
+          🏆 <span>อันดับสูงสุด</span>
+        </button>
+        <button type="button" id="btnSound" class="action-btn" title="เปิด/ปิดเสียงเอฟเฟกต์" aria-pressed="true">
+          🔊 <span id="soundLabel">เสียง</span>
+        </button>
+        <button type="button" id="btnRestart" class="action-btn" title="เริ่มเกมใหม่">
+          🔄 <span>เริ่มใหม่</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- แถบแนะนำสีตัวละครด้านบน -->
+    <section class="legend-bar" id="legendBar" aria-label="แนะนำสีตัวละคร">
+      <!-- สร้างอัตโนมัติจาก themes.js -->
+    </section>
+
+    <!-- พื้นที่เล่นเกมหลัก -->
+    <main class="game-layout">
+      <!-- แถบคะแนนและสถานะ -->
+      <div class="hud-strip">
+        <div class="hud-card">
+          <span class="hud-label">คะแนน</span>
+          <strong id="scoreDisplay" class="hud-value">0</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">สูงสุด</span>
+          <strong id="bestDisplay" class="hud-value">0</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">คอมโบ</span>
+          <strong id="comboDisplay" class="hud-value accent">x1</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">ด่าน</span>
+          <strong id="levelDisplay" class="hud-value">1</strong>
+        </div>
+        <div class="hud-card hud-shots" title="จำนวนครั้งที่พลาดก่อนแถวบนจะเลื่อนลง">
+          <span class="hud-label">แถวเลื่อน</span>
+          <div id="missDots" class="miss-dots" aria-label="ตัวนับแถวเลื่อนลง"></div>
+        </div>
+      </div>
+
+      <!-- กระดานเกม Canvas -->
+      <div class="canvas-frame" id="canvasFrame">
+        <canvas id="gameCanvas" width="480" height="620" aria-label="กระดานเกม Bubble Shooter"></canvas>
+
+        <!-- ป้ายประกาศคอมโบ / เคลียร์ด่าน -->
+        <div id="bannerOverlay" class="banner-overlay hidden" aria-live="polite"></div>
+      </div>
+
+      <!-- แถบควบคุมด้านล่าง -->
+      <div class="controls-bar">
+        <div class="shooter-controls">
+          <div class="next-preview-box">
+            <span class="next-label">ลูกถัดไป</span>
+            <canvas id="nextBubbleCanvas" width="52" height="52" aria-label="ลูกบอลถัดไป"></canvas>
+          </div>
+          <button type="button" id="btnSwap" class="swap-btn">
+            <span class="swap-icon">⇄</span>
+            <span class="swap-text">
+              <strong>สลับลูก</strong>
+              <small>Space / คลิกขวา</small>
+            </span>
+          </button>
+        </div>
+        <div class="aim-hint">
+          <span>🎯 ขยับเมาส์หรือแตะลากเพื่อเล็งสะท้อนผนัง • คลิกหรือปล่อยนิ้วเพื่อยิง</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- โมดอลตารางอันดับสูงสุด (Top 10 Leaderboard) -->
+  <div id="leaderboardModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="leaderboardTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="leaderboardTitle">🏆 ตารางอันดับสูงสุด (Top 10)</h2>
+          <p id="leaderboardStatus" class="modal-subtitle">กำลังเชื่อมต่อตารางอันดับออนไลน์...</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="leaderboardModal" aria-label="ปิด">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="leaderboard-table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>อันดับ</th>
+                <th>ชื่อผู้เล่น</th>
+                <th>ธีม</th>
+                <th class="num">คะแนน</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody">
+              <tr>
+                <td colspan="4" class="empty-cell">กำลังโหลดข้อมูล...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="primary-btn" data-close-modal="leaderboardModal">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- โมดอลจบเกม (Game Over) พร้อมฟอร์มบันทึกคะแนน -->
+  <div id="gameOverModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="gameOverTitle">💥 จบเกม!</h2>
+          <p id="gameOverSubtitle" class="modal-subtitle">บันทึกคะแนนของคุณขึ้นตารางอันดับออนไลน์</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="gameOverModal" aria-label="ปิด">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="summary-grid">
+          <div class="summary-box">
+            <span>คะแนนรวม</span>
+            <strong id="finalScore">0</strong>
+          </div>
+          <div class="summary-box">
+            <span>คอมโบสูงสุด</span>
+            <strong id="finalCombo">x1</strong>
+          </div>
+          <div class="summary-box">
+            <span>ด่านที่ไปถึง</span>
+            <strong id="finalLevel">1</strong>
+          </div>
+        </div>
+
+        <form id="scoreForm" class="score-form">
+          <label for="playerNameInput">ชื่อผู้เล่นของคุณ (1–24 ตัวอักษร)</label>
+          <div class="form-row">
+            <input
+              type="text"
+              id="playerNameInput"
+              maxlength="24"
+              placeholder="เช่น IronMan99 หรือ น้องมินนี่"
+              autocomplete="nickname"
+              required
+            />
+            <button type="submit" id="btnSubmitScore" class="primary-btn">บันทึกคะแนน</button>
+          </div>
+          <p id="scoreSubmitMsg" class="submit-msg" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="modal-footer modal-footer-split">
+        <button type="button" id="btnOpenLeaderboardFromOver" class="secondary-btn">🏆 ดูตารางอันดับ</button>
+        <button type="button" id="btnPlayAgain" class="primary-btn">▶ เล่นใหม่อีกครั้ง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- โหลดโมดูลเกม -->
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
